@@ -1,0 +1,72 @@
+import cookieParser from 'cookie-parser';
+import cors from 'cors';
+import express from 'express';
+import helmet from 'helmet';
+import { pinoHttp } from 'pino-http';
+import mongoose from 'mongoose';
+import { env } from './config/env.js';
+import { logger } from './lib/logger.js';
+import { requireAuth, requirePlatformAdmin } from './middleware/auth.js';
+import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
+import { requestId } from './middleware/requestContext.js';
+import { adminRouter } from './modules/admin/admin.routes.js';
+import { publicPagesRouter } from './modules/admin/sitePages.js';
+import { fbOAuthRouter } from './modules/fbads/fbads.routes.js';
+import { leadgenWebhookRouter } from './modules/fbads/fbleads.routes.js';
+import { authRouter } from './modules/auth/auth.routes.js';
+import { billingWebhookRouter } from './modules/billing/billing.routes.js';
+import { publicApiRouter } from './modules/developer/publicApi.routes.js';
+import { publicInvitationRouter } from './modules/invitations/invitation.routes.js';
+import { webhookRouter } from './modules/whatsapp/webhook.routes.js';
+import { googleCallbackRouter } from './modules/integrations/sheets.routes.js';
+import { workspacesRouter } from './modules/workspaces/workspace.routes.js';
+import './jobs/index.js';
+
+export function createApp() {
+  const app = express();
+
+  app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+
+  app.use(requestId);
+  app.use(
+    pinoHttp({
+      logger,
+      genReqId: (req) => (req as express.Request).id,
+      autoLogging: { ignore: (req) => req.url === '/api/health' },
+      // Keep request logs short and free of headers/cookies.
+      serializers: {
+        req: (req: { id: string; method: string; url: string }) => ({ id: req.id, method: req.method, url: req.url }),
+        res: (res: { statusCode: number }) => ({ statusCode: res.statusCode }),
+      },
+    }),
+  );
+  app.use(helmet());
+  app.use(cors({ origin: env.APP_URL, credentials: true }));
+  // Before express.json(): webhook signatures are checked against the raw body.
+  app.use('/api/webhooks', webhookRouter);
+  app.use('/api/webhooks', billingWebhookRouter);
+  app.use('/api/webhooks', leadgenWebhookRouter);
+  // Large enough for CSV contact imports (up to 5,000 rows).
+  app.use(express.json({ limit: '5mb' }));
+  app.use(cookieParser());
+
+  app.get('/api/health', (_req, res) => {
+    res.json({ status: 'ok', db: mongoose.connection.readyState === 1 ? 'up' : 'down' });
+  });
+
+  // Public REST API (workspace API keys). Server-to-server: no cookies, no CORS.
+  app.use('/api/v1', publicApiRouter);
+  app.use('/api/auth', authRouter);
+  app.use('/api/pages', publicPagesRouter);
+  app.use('/api/integrations', googleCallbackRouter);
+  app.use('/api/facebook-ads', fbOAuthRouter);
+  app.use('/api/invitations', publicInvitationRouter);
+  app.use('/api/workspaces', requireAuth, workspacesRouter);
+  app.use('/api/admin', requireAuth, requirePlatformAdmin, adminRouter);
+
+  app.use(notFoundHandler);
+  app.use(errorHandler);
+
+  return app;
+}

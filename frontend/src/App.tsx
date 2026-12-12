@@ -1,0 +1,245 @@
+import { lazy, Suspense, type ReactNode } from 'react';
+import { Navigate, Route, Routes, useLocation, useParams } from 'react-router';
+import { useAuth } from './auth/AuthContext';
+import { Spinner } from './components/ui';
+import { WorkspaceLayout } from './layouts/WorkspaceLayout';
+import { AcceptInvitePage } from './pages/AcceptInvitePage';
+import { AdminLoginPage } from './pages/AdminLoginPage';
+import { AdminActivityPage, AdminBusinessesPage, AdminDashboardPage, AdminOperationsPage, AdminPlansPage, AdminSettingsPage, AdminUsersPage } from './pages/AdminPage';
+import { AdminLayout } from './layouts/AdminLayout';
+import { AdminContentPage } from './pages/admin/AdminContentPage';
+import { PublicPage } from './pages/PublicPage';
+import { AdminWorkspacePage } from './pages/admin/AdminWorkspacePage';
+import { AdminRevenuePage } from './pages/admin/AdminRevenuePage';
+import { AdminRatesPage } from './pages/admin/AdminRatesPage';
+import { AuditLogPage } from './pages/AuditLogPage';
+import { DashboardPage } from './pages/DashboardPage';
+import { LoginPage } from './pages/LoginPage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { OnboardingPage } from './pages/OnboardingPage';
+import { SettingsPage } from './pages/SettingsPage';
+import { SignupPage } from './pages/SignupPage';
+import { ContactsPage } from './pages/ContactsPage';
+import { CampaignPage } from './pages/CampaignPage';
+import { FlowsPage } from './pages/FlowsPage';
+import { AiAgentPage } from './pages/AiAgentPage';
+import { DeveloperPage } from './pages/DeveloperPage';
+import { BillingPage } from './pages/BillingPage';
+import { AnalyticsPage } from './pages/AnalyticsPage';
+import { MessagePricingPage } from './pages/reports/MessagePricingPage';
+import { SequenceBuilderPage } from './pages/sequences/SequenceBuilderPage';
+import { FacebookLayout } from './pages/facebook/FacebookLayout';
+import { AdsHomePage } from './pages/facebook/AdsHomePage';
+import { AdsListPage } from './pages/facebook/AdsListPage';
+import { NewAdSetPage, NewCampaignPage, NewCreativePage } from './pages/facebook/AdsCreatePages';
+import { InsightsPage } from './pages/facebook/InsightsPage';
+import { LeadFormsPage } from './pages/facebook/LeadFormsPage';
+import { LeadsPage } from './pages/facebook/LeadsPage';
+import { SequenceContactsPage } from './pages/sequences/SequenceContactsPage';
+import { SequenceGuidePage } from './pages/sequences/SequenceGuidePage';
+import { SequencesLayout } from './pages/sequences/SequencesLayout';
+import { SequencesListPage } from './pages/sequences/SequencesListPage';
+import { FormBuilderPage } from './pages/forms/FormBuilderPage';
+import { FormsListPage } from './pages/forms/FormsListPage';
+import { CampaignsPage } from './pages/CampaignsPage';
+import { InboxPage } from './pages/inbox/InboxPage';
+import { AudienceLayout } from './pages/audience/AudienceLayout';
+import { AudiencePage } from './pages/audience/AudiencePage';
+import { FollowUpsPage } from './pages/audience/FollowUpsPage';
+import { AppointmentsPage } from './pages/audience/AppointmentsPage';
+import { PipelinePage } from './pages/audience/PipelinePage';
+import { TaskBoardPage } from './pages/audience/TaskBoardPage';
+import { SegmentsPage } from './pages/audience/SegmentsPage';
+import { BroadcastLayout } from './pages/broadcast/BroadcastLayout';
+import { ContactListsPage } from './pages/broadcast/ContactListsPage';
+import { BroadcastGuidePage } from './pages/broadcast/BroadcastGuidePage';
+import { RetargetPage } from './pages/broadcast/RetargetPage';
+import { CreateCampaignPage } from './pages/broadcast/CreateCampaignPage';
+import { AutoRepliesPage } from './pages/autoreplies/AutoRepliesPage';
+import { AutoReplyEditorPage } from './pages/autoreplies/AutoReplyEditorPage';
+import { AllTemplatesPage } from './pages/templates/AllTemplatesPage';
+import { CommunityLibraryPage } from './pages/templates/CommunityLibraryPage';
+import { CreateTemplatePage } from './pages/templates/CreateTemplatePage';
+import { MetaLibraryPage } from './pages/templates/MetaLibraryPage';
+import { TemplatesLayout } from './pages/templates/TemplatesLayout';
+import { WhatsAppPage } from './pages/WhatsAppPage';
+import { IntegrationsPage } from './pages/integrations/IntegrationsPage';
+import { SheetCampaignsPage } from './pages/integrations/SheetCampaignsPage';
+import { SheetSetupPage } from './pages/integrations/SheetSetupPage';
+import { SheetDataPage } from './pages/integrations/SheetDataPage';
+import { RemindersPage } from './pages/reminders/RemindersPage';
+import { ReminderTypePage } from './pages/reminders/ReminderTypePage';
+import { ReminderSetupPage } from './pages/reminders/ReminderSetupPage';
+import { SessionReplacedDialog, SingleTabGuard } from './auth/SessionGuards';
+import { UpdateWatcher } from './components/UpdateWatcher';
+
+// The flow builder pulls in React Flow; load it only when opened.
+const FlowBuilderPage = lazy(() => import('./pages/FlowBuilderPage').then((m) => ({ default: m.FlowBuilderPage })));
+
+export function App() {
+  const { status } = useAuth();
+  if (status === 'loading') return <Spinner label="Loading Zeta Connect…" />;
+
+  return (
+    <>
+    <UpdateWatcher />
+    <SingleTabGuard />
+    <SessionReplacedDialog />
+    <Routes>
+      <Route path="/login" element={<GuestOnly><LoginPage /></GuestOnly>} />
+      <Route path="/signup" element={<GuestOnly><SignupPage /></GuestOnly>} />
+      <Route path="/invite/:token" element={<AcceptInvitePage />} />
+
+      <Route path="/" element={<RequireAuth><HomeRedirect /></RequireAuth>} />
+      <Route path="/onboarding" element={<RequireAuth><OnboardingPage /></RequireAuth>} />
+      <Route path="/admin/login" element={<AdminGuestOnly><AdminLoginPage /></AdminGuestOnly>} />
+      <Route path="/admin" element={<RequireAuth><AdminLayout /></RequireAuth>}>
+        <Route index element={<AdminDashboardPage />} />
+        <Route path="businesses" element={<AdminBusinessesPage />} />
+        <Route path="workspaces/:id" element={<AdminWorkspacePage />} />
+        <Route path="users" element={<AdminUsersPage />} />
+        <Route path="revenue" element={<AdminRevenuePage />} />
+        <Route path="plans" element={<AdminPlansPage />} />
+        <Route path="rates" element={<AdminRatesPage />} />
+        <Route path="operations" element={<AdminOperationsPage />} />
+        <Route path="activity" element={<AdminActivityPage />} />
+        <Route path="settings" element={<AdminSettingsPage />} />
+        <Route path="content/:slug" element={<AdminContentPage />} />
+      </Route>
+      <Route path="/privacy" element={<PublicPage slug="privacy" />} />
+      <Route path="/terms" element={<PublicPage slug="terms" />} />
+      <Route path="/support" element={<PublicPage slug="support" />} />
+
+      <Route path="/w/:workspaceId" element={<RequireAuth><WorkspaceLayout /></RequireAuth>}>
+        <Route index element={<DashboardPage />} />
+        <Route path="settings" element={<SettingsPage />} />
+        <Route path="audit" element={<AuditLogPage />} />
+        <Route path="whatsapp" element={<WhatsAppPage />} />
+        <Route path="inbox" element={<InboxPage />} />
+        <Route path="contacts" element={<ContactsPage />} />
+        <Route path="audience" element={<AudienceLayout />}>
+          <Route index element={<AudiencePage />} />
+          <Route path="segments" element={<SegmentsPage />} />
+          <Route path="follow-ups" element={<FollowUpsPage />} />
+          <Route path="pipeline" element={<PipelinePage />} />
+          <Route path="tasks" element={<TaskBoardPage />} />
+          <Route path="appointments" element={<AppointmentsPage />} />
+        </Route>
+        <Route element={<BroadcastLayout />}>
+          <Route path="broadcast" element={<ContactListsPage />} />
+          <Route path="broadcast/guide" element={<BroadcastGuidePage />} />
+          <Route path="broadcast/retarget" element={<RetargetPage />} />
+          <Route path="broadcast/campaigns" element={<CampaignsPage />} />
+          <Route path="broadcast/campaigns/new" element={<CreateCampaignPage />} />
+          <Route path="broadcast/campaigns/:campaignId" element={<CampaignPage />} />
+        </Route>
+        {/* Old campaign links keep working. */}
+        <Route path="campaigns" element={<Navigate to="../broadcast/campaigns" replace />} />
+        <Route path="campaigns/:campaignId" element={<LegacyCampaignRedirect />} />
+        <Route path="auto-replies" element={<AutoRepliesPage />} />
+        <Route path="auto-replies/new" element={<AutoReplyEditorPage />} />
+        <Route path="auto-replies/:autoReplyId" element={<AutoReplyEditorPage />} />
+        <Route path="flows" element={<FlowsPage />} />
+        <Route path="facebook" element={<FacebookLayout />}>
+          <Route index element={<Navigate to="ads" replace />} />
+          <Route path="ads" element={<AdsHomePage />} />
+          <Route path="ads/campaigns/new" element={<NewCampaignPage />} />
+          <Route path="ads/adsets/new" element={<NewAdSetPage />} />
+          <Route path="ads/creatives/new" element={<NewCreativePage />} />
+          <Route path="ads/leads" element={<LeadsPage />} />
+          <Route path="ads/insights" element={<InsightsPage />} />
+          <Route path="ads/:section" element={<AdsListPage />} />
+          <Route path="lead-forms" element={<LeadFormsPage />} />
+        </Route>
+        <Route path="sequences" element={<SequencesLayout />}>
+          <Route index element={<SequencesListPage />} />
+          <Route path="guide" element={<SequenceGuidePage />} />
+          <Route path=":sequenceId" element={<SequenceBuilderPage />} />
+          <Route path=":sequenceId/contacts" element={<SequenceContactsPage />} />
+        </Route>
+        <Route path="reminders" element={<RemindersPage />} />
+        <Route path="reminders/type/:categoryKey" element={<ReminderTypePage />} />
+        <Route path="reminders/:setupId" element={<ReminderSetupPage />} />
+        <Route path="forms" element={<FormsListPage />} />
+        <Route path="forms/:formId" element={<FormBuilderPage />} />
+        <Route path="ai" element={<AiAgentPage />} />
+        <Route path="integrations" element={<IntegrationsPage />} />
+        <Route path="integrations/google-sheets" element={<SheetCampaignsPage />} />
+        <Route path="integrations/google-sheets/new" element={<SheetSetupPage />} />
+        <Route path="integrations/google-sheets/:campaignId/setup" element={<SheetSetupPage />} />
+        <Route path="integrations/google-sheets/:campaignId/data" element={<SheetDataPage />} />
+        <Route path="developer" element={<DeveloperPage />} />
+        <Route path="billing" element={<BillingPage />} />
+        <Route path="analytics" element={<AnalyticsPage />} />
+        <Route path="reports/message-pricing" element={<MessagePricingPage />} />
+        <Route
+          path="flows/:flowId"
+          element={
+            <Suspense fallback={<Spinner label="Loading builder…" />}>
+              <FlowBuilderPage />
+            </Suspense>
+          }
+        />
+        <Route path="templates" element={<TemplatesLayout />}>
+          <Route index element={<AllTemplatesPage />} />
+          <Route path="new" element={<CreateTemplatePage />} />
+          <Route path=":templateId/edit" element={<CreateTemplatePage />} />
+          <Route path="library" element={<MetaLibraryPage />} />
+          <Route path="community" element={<CommunityLibraryPage />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<NotFoundPage />} />
+    </Routes>
+    </>
+  );
+}
+
+function LegacyCampaignRedirect() {
+  const { workspaceId, campaignId } = useParams();
+  return <Navigate to={`/w/${workspaceId}/broadcast/campaigns/${campaignId}`} replace />;
+}
+
+function RequireAuth({ children }: { children: ReactNode }) {
+  const { status } = useAuth();
+  const location = useLocation();
+  if (status !== 'authenticated') {
+    const path = location.pathname + location.search;
+    // The Super Admin panel has its own login page.
+    if (location.pathname.startsWith('/admin')) return <Navigate to="/admin/login" replace />;
+    return <Navigate to={path === '/' ? '/login' : `/login?next=${encodeURIComponent(path)}`} replace />;
+  }
+  return children;
+}
+
+function GuestOnly({ children }: { children: ReactNode }) {
+  const { status } = useAuth();
+  const location = useLocation();
+  if (status === 'authenticated') {
+    const next = new URLSearchParams(location.search).get('next');
+    return <Navigate to={safeNext(next)} replace />;
+  }
+  return children;
+}
+
+/** Signed-in admins skip the admin login; other signed-in users go to their app. */
+function AdminGuestOnly({ children }: { children: ReactNode }) {
+  const { status, user } = useAuth();
+  if (status === 'authenticated') return <Navigate to={user?.isPlatformAdmin ? '/admin' : '/'} replace />;
+  return children;
+}
+
+/**
+ * Sends the user to their first workspace. Without one, platform admins go to the
+ * Super Admin panel and everyone else to onboarding (create a business).
+ */
+function HomeRedirect() {
+  const { user, workspaces } = useAuth();
+  const first = workspaces[0];
+  return <Navigate to={first ? `/w/${first.id}` : user?.isPlatformAdmin ? '/admin' : '/onboarding'} replace />;
+}
+
+/** Only allow same-app relative redirects (no `//evil.com`). */
+export function safeNext(next: string | null): string {
+  return next && next.startsWith('/') && !next.startsWith('//') ? next : '/';
+}
