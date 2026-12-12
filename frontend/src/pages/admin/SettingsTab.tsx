@@ -91,7 +91,7 @@ export function SettingsTab() {
               checked={form.maintenanceMode}
               disabled={save.isPending}
               onChange={async (v) => {
-                if (v && (await confirm({ title: 'Turn on maintenance mode?', message: 'Every business is locked out of Zeta Connect right away, including people working in it now.', confirmLabel: 'Lock businesses out', tone: 'danger' })) === null) return;
+                if (v && (await confirm({ title: 'Turn on maintenance mode?', message: 'Every business is locked out of Oye Grahak right away, including people working in it now.', confirmLabel: 'Lock businesses out', tone: 'danger' })) === null) return;
                 save.mutate({ maintenanceMode: v, maintenanceMessage: form.maintenanceMessage });
               }}
             />
@@ -99,7 +99,7 @@ export function SettingsTab() {
           <div className="px-5 py-4">
             <Field label="Maintenance message" htmlFor="ps-mm" hint="Shown to businesses while maintenance mode is on.">
               <div className="flex gap-2">
-                <Input id="ps-mm" maxLength={300} placeholder="We're upgrading Zeta Connect. Back by 6 PM IST." value={form.maintenanceMessage} onChange={(e) => setForm({ ...form, maintenanceMessage: e.target.value })} />
+                <Input id="ps-mm" maxLength={300} placeholder="We're upgrading Oye Grahak. Back by 6 PM IST." value={form.maintenanceMessage} onChange={(e) => setForm({ ...form, maintenanceMessage: e.target.value })} />
                 <AButton onClick={() => save.mutate({ maintenanceMessage: form.maintenanceMessage })}>Save</AButton>
               </div>
             </Field>

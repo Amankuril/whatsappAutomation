@@ -263,7 +263,7 @@ function EntityList({ kind, title, singular, icon: Icon }: { kind: FbKind; title
       {pixel && <PixelDialog row={pixel} onClose={() => setPixel(null)} />}
       {deleting && (
         <ConfirmDialog title={`Delete "${deleting.name}"?`} confirmLabel="Delete on Facebook" loading={act.isPending} onConfirm={() => act.mutate({ row: deleting, action: 'delete' })} onClose={() => setDeleting(null)}>
-          It is deleted in your Meta ad account and stops running. Zeta Connect keeps a record of it under "Deleted".
+          It is deleted in your Meta ad account and stops running. Oye Grahak keeps a record of it under "Deleted".
         </ConfirmDialog>
       )}
     </>

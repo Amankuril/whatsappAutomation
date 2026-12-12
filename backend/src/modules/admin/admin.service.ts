@@ -52,7 +52,7 @@ export async function platformSettings(): Promise<PlatformSettingsDoc> {
 export async function assertNotInMaintenance(isPlatformAdmin: boolean): Promise<void> {
   if (isPlatformAdmin) return;
   const s = await platformSettings();
-  if (s.maintenanceMode) throw new AppError(503, 'MAINTENANCE', s.maintenanceMessage || 'Zeta Connect is down for maintenance. Please try again shortly.');
+  if (s.maintenanceMode) throw new AppError(503, 'MAINTENANCE', s.maintenanceMessage || 'Oye Grahak is down for maintenance. Please try again shortly.');
 }
 
 export function clearPlatformSettingsCache(): void {

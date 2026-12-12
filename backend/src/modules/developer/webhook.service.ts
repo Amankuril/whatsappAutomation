@@ -23,7 +23,7 @@ export function generateWebhookSecret(): string {
 }
 
 /**
- * `Zeta-Signature: t=<unix seconds>,v1=<hex>` where v1 = HMAC-SHA256(secret, "<t>.<raw body>").
+ * `OyeGrahak-Signature: t=<unix seconds>,v1=<hex>` where v1 = HMAC-SHA256(secret, "<t>.<raw body>").
  * During a secret rotation a second v1 (old secret) is included.
  */
 export function signatureHeader(body: string, secrets: string[], timestamp = Math.floor(Date.now() / 1000)): string {
@@ -94,10 +94,10 @@ async function attempt(endpoint: WebhookEndpointDoc, delivery: WebhookDeliveryDo
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'Zeta-Signature': signatureHeader(body, secrets),
-        'Zeta-Event-Id': String(delivery.eventId),
-        'Zeta-Event-Type': delivery.eventType,
-        'Zeta-Delivery-Attempt': String(delivery.attempts.length + 1),
+        'OyeGrahak-Signature': signatureHeader(body, secrets),
+        'OyeGrahak-Event-Id': String(delivery.eventId),
+        'OyeGrahak-Event-Type': delivery.eventType,
+        'OyeGrahak-Delivery-Attempt': String(delivery.attempts.length + 1),
       },
       body,
       timeoutMs: TIMEOUT_MS,
@@ -162,7 +162,7 @@ export async function sendTestEvent(endpoint: WebhookEndpointDoc): Promise<Webho
     api_version: API_VERSION,
     workspace_id: endpoint.workspaceId.toString(),
     occurred_at: new Date().toISOString(),
-    data: { message: 'This is a test event from Zeta Connect.' },
+    data: { message: 'This is a test event from Oye Grahak.' },
   };
   const delivery = await WebhookDelivery.create({ workspaceId: endpoint.workspaceId, endpointId: endpoint._id, eventId: payload.event_id, eventType: 'webhook.test', payload });
   const full = (await loadEndpoint(delivery))!;

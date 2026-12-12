@@ -73,7 +73,7 @@ export async function safeRequest(
   try {
     res = await fetch(url, {
       method: init.method,
-      headers: { 'User-Agent': 'ZetaConnect/1.0', ...init.headers },
+      headers: { 'User-Agent': 'OyeGrahak/1.0', ...init.headers },
       body: init.body,
       redirect: 'manual',
       signal: AbortSignal.timeout(init.timeoutMs ?? TIMEOUT_MS),
@@ -121,7 +121,7 @@ export async function safeFetchText(rawUrl: string): Promise<{ finalUrl: string;
     const res = await fetch(url, {
       redirect: 'manual',
       signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { 'User-Agent': 'ZetaConnectKnowledgeBot/1.0', Accept: 'text/html,text/plain;q=0.9' },
+      headers: { 'User-Agent': 'OyeGrahakKnowledgeBot/1.0', Accept: 'text/html,text/plain;q=0.9' },
     }).catch(() => {
       throw new AppError(400, 'FETCH_FAILED', 'Could not reach that website.');
     });

@@ -14,7 +14,7 @@ const allowedHosts = ['.ngrok-free.dev', '.ngrok-free.app', '.ngrok.app', '.ngro
 // Open tabs poll version.json and reload when it changes (src/components/UpdateWatcher.tsx).
 const buildId = String(Date.now());
 const versionFile: Plugin = {
-  name: 'zeta-version-file',
+  name: 'oyegrahak-version-file',
   apply: 'build',
   generateBundle() {
     this.emitFile({ type: 'asset', fileName: 'version.json', source: JSON.stringify({ buildId }) });

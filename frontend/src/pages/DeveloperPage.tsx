@@ -27,7 +27,7 @@ export function DeveloperPage() {
     <>
       <PageHeader
         title="Developers"
-        description="Connect Zeta Connect to your CRM, store or automation tools (Zapier, Make, Pabbly) with the REST API and webhooks."
+        description="Connect Oye Grahak to your CRM, store or automation tools (Zapier, Make, Pabbly) with the REST API and webhooks."
       />
       <div className="no-scrollbar mb-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200">
         {(
@@ -262,7 +262,7 @@ function WebhooksTab({ catalog }: { catalog: DeveloperCatalog }) {
           onSaved={(secret) => {
             setCreating(false);
             void queryClient.invalidateQueries({ queryKey: ['webhooks', workspace.id] });
-            if (secret) setRevealed({ title: 'Signing secret', secret, note: 'Use it to verify the Zeta-Signature header on every delivery.' });
+            if (secret) setRevealed({ title: 'Signing secret', secret, note: 'Use it to verify the OyeGrahak-Signature header on every delivery.' });
           }}
         />
       )}
@@ -501,7 +501,7 @@ function ReferenceTab({ catalog }: { catalog: DeveloperCatalog }) {
     {
       title: 'Create or update a contact (by phone)',
       code: `curl -X POST ${baseUrl}/contacts \\
-  -H "Authorization: Bearer $ZETA_API_KEY" \\
+  -H "Authorization: Bearer $OYEGRAHAK_API_KEY" \\
   -H "Content-Type: application/json" \\
   -H "Idempotency-Key: lead-1234" \\
   -d '{"phone": "+919812345678", "name": "Asha", "tags": ["website-lead"], "custom_fields": {"city": "Pune"}}'`,
@@ -509,14 +509,14 @@ function ReferenceTab({ catalog }: { catalog: DeveloperCatalog }) {
     {
       title: 'Send an approved template',
       code: `curl -X POST ${baseUrl}/messages \\
-  -H "Authorization: Bearer $ZETA_API_KEY" \\
+  -H "Authorization: Bearer $OYEGRAHAK_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"to": "+919812345678", "type": "template", "template": {"name": "order_update"}, "body_params": ["Asha", "#A12"]}'`,
     },
     {
       title: 'Start an "API" flow with variables',
       code: `curl -X POST ${baseUrl}/flows/FLOW_ID/runs \\
-  -H "Authorization: Bearer $ZETA_API_KEY" \\
+  -H "Authorization: Bearer $OYEGRAHAK_API_KEY" \\
   -H "Content-Type: application/json" \\
   -d '{"phone": "+919812345678", "variables": {"order_id": "A-1001"}}'`,
     },
@@ -524,7 +524,7 @@ function ReferenceTab({ catalog }: { catalog: DeveloperCatalog }) {
       title: 'Verify a webhook (Node.js)',
       code: `import crypto from 'node:crypto';
 
-// rawBody: the exact bytes received; header: req.headers['zeta-signature']
+// rawBody: the exact bytes received; header: req.headers['oyegrahak-signature']
 function verify(rawBody, header, secret) {
   const parts = header.split(',');
   const t = parts.find((p) => p.startsWith('t='))?.slice(2);

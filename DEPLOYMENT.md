@@ -1,11 +1,11 @@
-# Deploying Zeta Connect on app.zetaaiautomations.in
+# Deploying Oye Grahak on app.your-domain.com
 
 ```
-User → https://app.zetaaiautomations.in → Nginx (SSL + gzip)
-          ├── /            → React build (/var/www/zeta-app)
+User → https://app.your-domain.com → Nginx (SSL + gzip)
+          ├── /            → React build (/var/www/whatsappAutomation)
           ├── /api/        → API on 127.0.0.1:4000
           └── /socket.io/  → same API process, port 4000 (WebSocket)
-       pm2: zeta-api (API + Socket.IO) and zeta-worker (BullMQ jobs)
+       pm2: whatsappAutomation-api (API + Socket.IO) and whatsappAutomation-worker (BullMQ jobs)
        MongoDB (Atlas or local) + Redis (local, required)
 ```
 
@@ -35,7 +35,7 @@ Add **one** record. Do not edit the existing `@` or `www` records, those keep th
 
 If the DNS is on Cloudflare, set this record to **DNS only** (grey cloud) until certbot has run.
 
-Check it (from your laptop): `dig +short app.zetaaiautomations.in` should print the VPS IP.
+Check it (from your laptop): `dig +short app.your-domain.com` should print the VPS IP.
 
 > If the main website is on this same VPS, that's fine: Nginx picks the site by `server_name`.
 > Just **don't** delete `/etc/nginx/sites-enabled/default` or the main site's config (SOP step "Remove default").
@@ -64,20 +64,20 @@ echo 'export NODE_OPTIONS=--max-old-space-size=1536' >> ~/.bashrc && source ~/.b
 Cloud firewall: open inbound TCP **80 and 443** (Azure: VM > Networking > Inbound port rule),
 otherwise certbot fails with "Timeout during connect".
 
-MongoDB: use a MongoDB Atlas connection string (easiest), or install MongoDB 7 on the VPS and use `mongodb://127.0.0.1:27017/zeta_connect`.
+MongoDB: use a MongoDB Atlas connection string (easiest), or install MongoDB 7 on the VPS and use `mongodb://127.0.0.1:27017/whatsapp_automation`.
 
 ## 3. Clone
 
 ```bash
 cd ~
-git clone https://github.com/Amankuril/SaasCRM.git
-cd zeta-app
+git clone https://github.com/Amankuril/whatsappAutomation.git
+cd whatsappAutomation
 ```
 
 ## 4. Backend
 
 ```bash
-cd ~/SaasCRM/backend
+cd ~/whatsappAutomation/backend
 npm ci
 cp .env.example .env
 nano .env
@@ -96,8 +96,8 @@ JWT_ACCESS_SECRET=<generated>
 # Generate once and never change it: it decrypts saved WhatsApp tokens.
 ENCRYPTION_KEY=<generated>
 
-APP_URL=https://app.zetaaiautomations.in
-PUBLIC_API_URL=https://app.zetaaiautomations.in
+APP_URL=https://app.your-domain.com
+PUBLIC_API_URL=https://app.your-domain.com
 
 REDIS_URL=redis://127.0.0.1:6379
 QUEUE_DRIVER=bullmq
@@ -115,7 +115,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=
 SMTP_PASS=<gmail app password>
-MAIL_FROM="Zeta Connect <no-reply@zetaaiautomations.in>"
+MAIL_FROM="Oye Grahak <no-reply@your-domain.com>"
 # Business logins that skip the emailed code (password only), comma-separated
 OTP_BYPASS_EMAILS=
 
@@ -137,8 +137,8 @@ Build and start (pm2 must start from `backend/`, because `.env` is read from the
 
 ```bash
 npm run build
-pm2 start dist/server.js --name zeta-api
-pm2 start dist/worker.js --name zeta-worker
+pm2 start dist/server.js --name whatsappAutomation-api
+pm2 start dist/worker.js --name whatsappAutomation-worker
 pm2 save
 pm2 startup          # run the command it prints, so pm2 starts on reboot
 curl http://127.0.0.1:4000/api/health    # → {"status":"ok","db":"up"}
@@ -147,12 +147,12 @@ curl http://127.0.0.1:4000/api/health    # → {"status":"ok","db":"up"}
 ## 5. Frontend
 
 ```bash
-cd ~/SaasCRM/frontend
+cd ~/whatsappAutomation/frontend
 npm ci
 npm run build
-sudo mkdir -p /var/www/zeta-app
-sudo rm -rf /var/www/zeta-app/*
-sudo cp -r dist/* /var/www/zeta-app/
+sudo mkdir -p /var/www/whatsappAutomation
+sudo rm -rf /var/www/whatsappAutomation/*
+sudo cp -r dist/* /var/www/whatsappAutomation/
 ```
 
 No `.env` needed here.
@@ -160,17 +160,17 @@ No `.env` needed here.
 ## 6. Nginx (a new file, separate from the main site)
 
 ```bash
-sudo nano /etc/nginx/sites-available/app.zetaaiautomations.in.conf
+sudo nano /etc/nginx/sites-available/app.your-domain.com.conf
 ```
 
 Paste (HTTP only for now; certbot adds the SSL part in step 7):
 
 ```nginx
 # Rate-limit zones (unique names so they don't clash with other sites' configs)
-limit_req_zone $binary_remote_addr zone=zeta_api:10m rate=20r/s;
-limit_conn_zone $binary_remote_addr zone=zeta_perip:10m;
+limit_req_zone $binary_remote_addr zone=whatsappAutomation_api:10m rate=20r/s;
+limit_conn_zone $binary_remote_addr zone=whatsappAutomation_perip:10m;
 
-map $http_upgrade $zeta_connection_upgrade {
+map $http_upgrade $whatsapp_automationion_upgrade {
     default upgrade;
     ''      close;
 }
@@ -178,9 +178,9 @@ map $http_upgrade $zeta_connection_upgrade {
 server {
     listen 80;
     listen [::]:80;
-    server_name app.zetaaiautomations.in;
+    server_name app.your-domain.com;
 
-    root /var/www/zeta-app;
+    root /var/www/whatsappAutomation;
     index index.html;
 
     client_max_body_size 6M;   # CSV imports up to 5 MB
@@ -216,8 +216,8 @@ server {
 
     # API (+ Meta / Razorpay webhooks under /api/webhooks)
     location /api/ {
-        limit_req zone=zeta_api burst=60 nodelay;
-        limit_conn zeta_perip 30;
+        limit_req zone=whatsappAutomation_api burst=60 nodelay;
+        limit_conn whatsappAutomation_perip 30;
 
         proxy_pass http://127.0.0.1:4000;
         proxy_http_version 1.1;
@@ -237,7 +237,7 @@ server {
         proxy_pass http://127.0.0.1:4000;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection $zeta_connection_upgrade;
+        proxy_set_header Connection $whatsapp_automationion_upgrade;
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
@@ -252,18 +252,18 @@ server {
 Enable it (do **not** remove `default` or the main site's file):
 
 ```bash
-sudo ln -s /etc/nginx/sites-available/app.zetaaiautomations.in.conf /etc/nginx/sites-enabled/
+sudo ln -s /etc/nginx/sites-available/app.your-domain.com.conf /etc/nginx/sites-enabled/
 sudo nginx -t
 sudo systemctl reload nginx
 ```
 
-Check: `http://app.zetaaiautomations.in` opens the login page.
+Check: `http://app.your-domain.com` opens the login page.
 
 ## 7. SSL for the subdomain only
 
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d app.zetaaiautomations.in
+sudo certbot --nginx -d app.your-domain.com
 ```
 
 Pick "redirect HTTP to HTTPS" if asked. Only `app.` gets a certificate; the main domain's SSL is untouched.
@@ -272,15 +272,15 @@ Renewal check: `sudo certbot renew --dry-run`.
 ## 8. After it's live
 
 ```bash
-cd ~/SaasCRM/backend
+cd ~/whatsappAutomation/backend
 npm run make-admin -- you@example.com     # after signing up with that email
 ```
 
 Point the outside services at the subdomain:
 
-- **Meta app** → WhatsApp > Configuration: callback `https://app.zetaaiautomations.in/api/webhooks/whatsapp`, verify token = `META_WEBHOOK_VERIFY_TOKEN`. App settings > Basic: add `app.zetaaiautomations.in` to App Domains. Facebook Login for Business: add `https://app.zetaaiautomations.in/` to valid OAuth redirect URIs / allowed domains for the JS SDK.
-- **Razorpay** → Webhooks: `https://app.zetaaiautomations.in/api/webhooks/razorpay`, events `subscription.*`, same secret as `RAZORPAY_WEBHOOK_SECRET`.
-- **Google Cloud** (if using private Sheets) → OAuth redirect URI `https://app.zetaaiautomations.in/api/integrations/google/callback`.
+- **Meta app** → WhatsApp > Configuration: callback `https://app.your-domain.com/api/webhooks/whatsapp`, verify token = `META_WEBHOOK_VERIFY_TOKEN`. App settings > Basic: add `app.your-domain.com` to App Domains. Facebook Login for Business: add `https://app.your-domain.com/` to valid OAuth redirect URIs / allowed domains for the JS SDK.
+- **Razorpay** → Webhooks: `https://app.your-domain.com/api/webhooks/razorpay`, events `subscription.*`, same secret as `RAZORPAY_WEBHOOK_SECRET`.
+- **Google Cloud** (if using private Sheets) → OAuth redirect URI `https://app.your-domain.com/api/integrations/google/callback`.
 
 ## 9. deploy.sh (daily workflow)
 
@@ -288,7 +288,7 @@ The script lives in the repo at `scripts/deploy.sh`. Copy it once (and again whe
 it is not run from the repo so a `git pull` never rewrites it mid-run):
 
 ```bash
-cp ~/SaasCRM/scripts/deploy.sh ~/deploy.sh && chmod +x ~/deploy.sh
+cp ~/whatsappAutomation/scripts/deploy.sh ~/deploy.sh && chmod +x ~/deploy.sh
 ~/deploy.sh
 ```
 
@@ -299,8 +299,8 @@ What it does, and why it is fast:
   The full checks still exist as `npm run build:tsc` (backend) and `npm run build:check` (frontend).
 - `npm ci` runs only when that app's `package-lock.json` changed since its last install.
 - The backend (and its pm2 restart) or the frontend is skipped when nothing in it changed since the
-  last **successful** deploy (stored in `~/.zeta-deployed-commit`, so a failed deploy is fully retried).
-- The frontend is swapped into `/var/www/zeta-app` with `rsync --delay-updates --delete-after` (no empty-site moment).
+  last **successful** deploy (stored in `~/.whatsappAutomation-deployed-commit`, so a failed deploy is fully retried).
+- The frontend is swapped into `/var/www/whatsappAutomation` with `rsync --delay-updates --delete-after` (no empty-site moment).
 - Open tabs poll `/version.json` every 30 s and on focus, and load the new build by themselves: a hidden tab
   or the next page change reloads at once, an active page shows a "Reload" bar. This needs the
   `index.html` / `version.json` no-store blocks from §6 in the live Nginx config.
@@ -309,24 +309,24 @@ What it does, and why it is fast:
 
 ## 10. Test
 
-- `https://app.zetaaiautomations.in` → app loads, login works (email code arrives)
-- `https://app.zetaaiautomations.in/api/health` → `{"status":"ok","db":"up"}`
-- `https://zetaaiautomations.in` → main website still the same
+- `https://app.your-domain.com` → app loads, login works (email code arrives)
+- `https://app.your-domain.com/api/health` → `{"status":"ok","db":"up"}`
+- `https://your-domain.com` → main website still the same
 - Inbox updates live without refresh (Socket.IO working)
 
 ## Troubleshooting
 
 | Problem | Check |
 |---|---|
-| 502 Bad Gateway | `pm2 list`, `pm2 logs zeta-api` (often a bad `.env` value: the error lists which one) |
-| Campaigns/flows stuck, messages not sending | `pm2 logs zeta-worker`, `redis-cli ping` |
+| 502 Bad Gateway | `pm2 list`, `pm2 logs whatsappAutomation-api` (often a bad `.env` value: the error lists which one) |
+| Campaigns/flows stuck, messages not sending | `pm2 logs whatsappAutomation-worker`, `redis-cli ping` |
 | Login code never arrives | `SMTP_*` values; Gmail needs an App Password |
-| Logged out on every refresh | `APP_URL` must be exactly `https://app.zetaaiautomations.in` |
-| Realtime not updating | `/socket.io/` block in Nginx, `pm2 logs zeta-api` |
+| Logged out on every refresh | `APP_URL` must be exactly `https://app.your-domain.com` |
+| Realtime not updating | `/socket.io/` block in Nginx, `pm2 logs whatsappAutomation-api` |
 | Meta webhook verify fails | `META_WEBHOOK_VERIFY_TOKEN` and `META_APP_SECRET` set, API restarted |
 | Server crashes on start: `ALLOW_PRIVATE_OUTBOUND_URLS must not be enabled` | Set it to `false` in `.env` (dev-only setting) |
 | Build: "heap out of memory" / hangs | Swap + `NODE_OPTIONS=--max-old-space-size=1536` (step 2) |
 | certbot "Timeout during connect" | Cloud firewall blocks port 80/443 (Azure inbound rule) |
-| Changed `.env` | `pm2 restart zeta-api zeta-worker --update-env` (no rebuild needed) |
+| Changed `.env` | `pm2 restart whatsappAutomation-api whatsappAutomation-worker --update-env` (no rebuild needed) |
 | Nginx error | `sudo nginx -t`, `sudo tail -f /var/log/nginx/error.log` |
 | Main site broke | You removed `default`/main config or changed `@`/`www` DNS; restore them |

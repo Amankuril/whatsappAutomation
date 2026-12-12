@@ -8,7 +8,7 @@ import { tenantScoped, workspaceIdField } from '../../db/tenantPlugin.js';
 export const MESSAGE_STATUSES = ['queued', 'submitted', 'sent', 'delivered', 'read', 'failed', 'received'] as const;
 export type MessageStatusValue = (typeof MESSAGE_STATUSES)[number];
 
-/** Which part of Zeta Connect sent an outbound message (for cost by feature). Null on inbound. */
+/** Which part of Oye Grahak sent an outbound message (for cost by feature). Null on inbound. */
 export const MESSAGE_SOURCES = ['inbox', 'broadcast', 'sequence', 'chatbot', 'api', 'fb_lead', 'reminder'] as const;
 export type MessageSource = (typeof MESSAGE_SOURCES)[number];
 

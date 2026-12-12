@@ -5,7 +5,7 @@ import { Button } from './ui';
 
 const BUILD_ID: string | undefined = import.meta.env.VITE_BUILD_ID;
 const CHECK_EVERY_MS = 30_000;
-const RELOADED_KEY = 'zeta-chunk-reload';
+const RELOADED_KEY = 'oyegrahak-chunk-reload';
 
 /** True when the deployed build (dist/version.json) differs from the one running in this tab. */
 async function newBuildDeployed(): Promise<boolean> {
@@ -76,7 +76,7 @@ export function UpdateWatcher() {
   return (
     <div className="fixed inset-x-0 bottom-4 z-[90] flex justify-center px-4" role="status">
       <div className="flex items-center gap-3 rounded-2xl bg-ink px-4 py-2.5 text-sm text-white shadow-xl">
-        <span>A new version of Zeta Connect is available.</span>
+        <span>A new version of Oye Grahak is available.</span>
         <Button className="rounded-xl py-1.5" onClick={() => window.location.reload()}>
           <RefreshCw className="size-4" /> Reload
         </Button>

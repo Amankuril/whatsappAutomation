@@ -6,7 +6,7 @@ import { useAuth } from './AuthContext';
 
 type TabMessage = { type: 'ping'; from: string } | { type: 'pong'; from: string } | { type: 'takeover'; from: string };
 
-const CHANNEL = 'zeta-connect-tabs';
+const CHANNEL = 'oyegrahak-tabs';
 /** How long a new tab listens for an already-open tab before taking over. */
 const PING_WAIT_MS = 400;
 
@@ -62,8 +62,8 @@ export function SingleTabGuard() {
       title={state === 'taken' ? 'Opened in another tab' : 'Already open in another tab'}
       body={
         state === 'taken'
-          ? 'Zeta Connect is now being used in another tab. Only one tab can be used at a time.'
-          : 'Zeta Connect is already open in another tab of this browser. Only one tab can be used at a time, so the other tab will be paused.'
+          ? 'Oye Grahak is now being used in another tab. Only one tab can be used at a time.'
+          : 'Oye Grahak is already open in another tab of this browser. Only one tab can be used at a time, so the other tab will be paused.'
       }
       action={
         <Button className="w-full rounded-xl py-2.5" onClick={useHere}>

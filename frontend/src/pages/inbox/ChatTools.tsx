@@ -295,7 +295,7 @@ interface WidgetConfig {
 /** A dependency-free snippet: a floating button with a small greeting card that opens WhatsApp. */
 export function widgetSnippet(c: WidgetConfig): string {
   const cfg = JSON.stringify({ n: c.number, t: c.title, g: c.greeting, m: c.message, b: c.button, c: c.color, p: c.position }).replace(/</g, '\\u003c');
-  return `<!-- Zeta Connect WhatsApp chat widget -->
+  return `<!-- Oye Grahak WhatsApp chat widget -->
 <script>
 (function () {
   var c = ${cfg};

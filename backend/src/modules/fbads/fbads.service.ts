@@ -331,14 +331,14 @@ export function hashContact(phoneE164: string, email: string | null): [string, s
   return [sha(phoneE164.replace(/\D/g, '')), email ? sha(email.trim().toLowerCase()) : ''];
 }
 
-/** Custom audience from Zeta contacts (optionally a tag or list); only hashes leave Zeta Connect. */
+/** Custom audience from Oye Grahak contacts (optionally a tag or list); only hashes leave Oye Grahak. */
 export async function createCustomAudience(workspaceId: Types.ObjectId, input: { name: string; tagId?: string | null; listId?: string | null }): Promise<{ id: string; uploaded: number }> {
   const filter: Record<string, unknown> = { workspaceId, 'consent.status': { $ne: 'opted_out' } };
   if (input.tagId) filter.tags = new Types.ObjectId(input.tagId);
   if (input.listId) filter.lists = new Types.ObjectId(input.listId);
   const contacts = await Contact.find(filter).select('phoneE164 email').limit(500_000).lean();
   if (!contacts.length) throw badRequest('VALIDATION_ERROR', 'Some fields are invalid.', { tagId: ['No contacts to upload for this choice.'] });
-  const id = await createAndStore(workspaceId, 'audience', { name: input.name, subtype: 'CUSTOM', customer_file_source: 'USER_PROVIDED_ONLY', description: 'Uploaded from Zeta Connect' }, 'Could not create the audience');
+  const id = await createAndStore(workspaceId, 'audience', { name: input.name, subtype: 'CUSTOM', customer_file_source: 'USER_PROVIDED_ONLY', description: 'Uploaded from Oye Grahak' }, 'Could not create the audience');
   const { ctx } = await requireConnection(workspaceId);
   let uploaded = 0;
   try {

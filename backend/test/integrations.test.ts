@@ -95,7 +95,7 @@ async function newWebhook(ctx: Ctx, events: string[], path = '/hook') {
 }
 
 function verifySignature(hit: Hit, secret: string): boolean {
-  const header = String(hit.headers['zeta-signature']);
+  const header = String(hit.headers['oyegrahak-signature']);
   const t = /t=(\d+)/.exec(header)![1]!;
   const expected = createHmac('sha256', secret).update(`${t}.${hit.body}`).digest('hex');
   return header.split(',').includes(`v1=${expected}`);
@@ -115,7 +115,7 @@ describe('API keys', () => {
 
     const me = await api().get('/api/v1/me').set(bearer(key)).expect(200);
     expect(me.body.data.workspace.id).toBe(ctx.ws.id);
-    expect(me.headers['zeta-api-version']).toBeTruthy();
+    expect(me.headers['oyegrahak-api-version']).toBeTruthy();
     await api().get('/api/v1/me').set('X-API-Key', key).expect(200);
 
     // Missing, malformed, in the query string: all refused with the error envelope.
@@ -261,9 +261,9 @@ describe('webhooks', () => {
     const hook = await newWebhook(ctx, ['message.received', 'contact.created']);
     await say('Hi, is the clinic open today?');
 
-    const types = hits.map((h) => h.headers['zeta-event-type']);
+    const types = hits.map((h) => h.headers['oyegrahak-event-type']);
     expect(types.sort()).toEqual(['contact.created', 'message.received']);
-    const msg = hits.find((h) => h.headers['zeta-event-type'] === 'message.received')!;
+    const msg = hits.find((h) => h.headers['oyegrahak-event-type'] === 'message.received')!;
     expect(verifySignature(msg, hook.secret)).toBe(true);
     const event = JSON.parse(msg.body);
     expect(event).toMatchObject({
@@ -272,12 +272,12 @@ describe('webhooks', () => {
       workspace_id: ctx.ws.id,
       data: { message: { direction: 'inbound', text: 'Hi, is the clinic open today?' }, contact: { phone: `+${CUSTOMER}`, name: 'Riya' } },
     });
-    expect(msg.headers['zeta-event-id']).toBe(event.event_id);
+    expect(msg.headers['oyegrahak-event-id']).toBe(event.event_id);
 
     // Second message from the same customer: no new contact.created.
     hits = [];
     await say('Thanks');
-    expect(hits.map((h) => h.headers['zeta-event-type'])).toEqual(['message.received']);
+    expect(hits.map((h) => h.headers['oyegrahak-event-type'])).toEqual(['message.received']);
 
     // Delivery log hides personal data.
     const log = await api().get(`${ctx.base}/developer/webhooks/${hook.id}/deliveries`).set(auth(ctx.owner)).expect(200);
@@ -310,8 +310,8 @@ describe('webhooks', () => {
     }
     expect(delivery.status).toBe('dead');
     expect(delivery.attempts).toHaveLength(MAX_ATTEMPTS);
-    expect(new Set(hits.map((h) => h.headers['zeta-event-id'])).size).toBe(1); // same event id every attempt
-    expect(hits.map((h) => h.headers['zeta-delivery-attempt'])).toEqual(Array.from({ length: MAX_ATTEMPTS }, (_, i) => String(i + 1)));
+    expect(new Set(hits.map((h) => h.headers['oyegrahak-event-id'])).size).toBe(1); // same event id every attempt
+    expect(hits.map((h) => h.headers['oyegrahak-delivery-attempt'])).toEqual(Array.from({ length: MAX_ATTEMPTS }, (_, i) => String(i + 1)));
 
     // Manual redelivery once the receiver is fixed.
     respond = () => ({ status: 204 });
@@ -429,14 +429,14 @@ describe('flows: API trigger + HTTP request step', () => {
     const call = hits.find((h) => h.url === '/orders')!;
     expect(call.method).toBe('POST');
     expect(call.headers.authorization).toBe('Bearer shop-secret');
-    expect(call.headers['zeta-execution-id']).toBe(run.body.data.id);
+    expect(call.headers['oyegrahak-execution-id']).toBe(run.body.data.id);
     // Values are JSON-escaped, so quotes in a name can't break the body.
     expect(JSON.parse(call.body)).toEqual({ order: 'A-1001', customer: 'Riya "R" Shah' });
     expect(wa.sent.at(-1)!.message).toMatchObject({ type: 'text', text: 'Your Night guard is shipped.' });
 
     const exec = await FlowExecution.findOne({ _id: run.body.data.id, workspaceId: ctx.ws.id }).lean();
     expect(exec!.vars).toMatchObject({ order_id: 'A-1001', status: 'shipped', http_status: '200' });
-    const done = hits.find((h) => h.headers['zeta-event-type'] === 'flow.completed')!;
+    const done = hits.find((h) => h.headers['oyegrahak-event-type'] === 'flow.completed')!;
     expect(verifySignature(done, hook.secret)).toBe(true);
     expect(JSON.parse(done.body).data).toMatchObject({ flow_id: flowId, execution_id: run.body.data.id });
   });

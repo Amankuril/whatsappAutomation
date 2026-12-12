@@ -27,23 +27,23 @@ export async function dueNotices(sub: SubscriptionDoc, now = new Date()): Promis
 
   if (sub.status === 'trialing' && sub.trialEndsAt) {
     const days = left(sub.trialEndsAt);
-    if (days <= 1) notices.push({ key: `trial_1d:${day(sub.trialEndsAt)}`, subject: 'Your Zeta Connect trial ends tomorrow', text: `Your free trial ends on ${day(sub.trialEndsAt)}. Choose a plan to keep your automations and broadcasts running: ${billingUrl}` });
-    else if (days <= 3) notices.push({ key: `trial_3d:${day(sub.trialEndsAt)}`, subject: `Your Zeta Connect trial ends in ${days} days`, text: `Your free trial ends on ${day(sub.trialEndsAt)}. Pick a plan any time: ${billingUrl}` });
+    if (days <= 1) notices.push({ key: `trial_1d:${day(sub.trialEndsAt)}`, subject: 'Your Oye Grahak trial ends tomorrow', text: `Your free trial ends on ${day(sub.trialEndsAt)}. Choose a plan to keep your automations and broadcasts running: ${billingUrl}` });
+    else if (days <= 3) notices.push({ key: `trial_3d:${day(sub.trialEndsAt)}`, subject: `Your Oye Grahak trial ends in ${days} days`, text: `Your free trial ends on ${day(sub.trialEndsAt)}. Pick a plan any time: ${billingUrl}` });
   }
   if (sub.status === 'expired') {
-    notices.push({ key: `expired:${day(sub.endedAt)}`, subject: 'Your Zeta Connect trial has ended', text: `Sending is paused, but your contacts and history are safe. Choose a plan to continue: ${billingUrl}` });
+    notices.push({ key: `expired:${day(sub.endedAt)}`, subject: 'Your Oye Grahak trial has ended', text: `Sending is paused, but your contacts and history are safe. Choose a plan to continue: ${billingUrl}` });
   }
   if (sub.status === 'past_due') {
-    notices.push({ key: `past_due:${day(sub.currentPeriodStart)}`, subject: 'Payment failed for your Zeta Connect subscription', text: `We couldn't charge your ${plan.name} renewal. Everything keeps working until ${day(sub.graceEndsAt)}. Update payment here: ${billingUrl}` });
+    notices.push({ key: `past_due:${day(sub.currentPeriodStart)}`, subject: 'Payment failed for your Oye Grahak subscription', text: `We couldn't charge your ${plan.name} renewal. Everything keeps working until ${day(sub.graceEndsAt)}. Update payment here: ${billingUrl}` });
   }
   if (sub.status === 'suspended') {
-    notices.push({ key: `suspended:${day(sub.graceEndsAt)}`, subject: 'Sending is paused on Zeta Connect', text: `Your subscription payment is overdue, so sending, broadcasts and automations are paused. Data export still works. Renew here: ${billingUrl}` });
+    notices.push({ key: `suspended:${day(sub.graceEndsAt)}`, subject: 'Sending is paused on Oye Grahak', text: `Your subscription payment is overdue, so sending, broadcasts and automations are paused. Data export still works. Renew here: ${billingUrl}` });
   }
   if (sub.status === 'active' && !sub.cancelAtPeriodEnd && sub.cycle === 'yearly' && left(sub.currentPeriodEnd) <= 7) {
-    notices.push({ key: `renewal_7d:${day(sub.currentPeriodEnd)}`, subject: 'Your Zeta Connect plan renews soon', text: `Your yearly ${plan.name} plan renews on ${day(sub.currentPeriodEnd)}. Manage billing: ${billingUrl}` });
+    notices.push({ key: `renewal_7d:${day(sub.currentPeriodEnd)}`, subject: 'Your Oye Grahak plan renews soon', text: `Your yearly ${plan.name} plan renews on ${day(sub.currentPeriodEnd)}. Manage billing: ${billingUrl}` });
   }
   if (sub.status === 'active' && sub.cancelAtPeriodEnd && left(sub.currentPeriodEnd) <= 3) {
-    notices.push({ key: `ending_3d:${day(sub.currentPeriodEnd)}`, subject: 'Your Zeta Connect plan is ending', text: `Your plan ends on ${day(sub.currentPeriodEnd)} as requested. Changed your mind? ${billingUrl}` });
+    notices.push({ key: `ending_3d:${day(sub.currentPeriodEnd)}`, subject: 'Your Oye Grahak plan is ending', text: `Your plan ends on ${day(sub.currentPeriodEnd)} as requested. Changed your mind? ${billingUrl}` });
   }
   return notices.filter((n) => !sub.notices.includes(n.key));
 }

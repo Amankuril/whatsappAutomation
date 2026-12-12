@@ -26,7 +26,7 @@ export function PublicPage({ slug }: { slug: SitePageSlug }) {
     <div className="min-h-full bg-slate-50">
       <header className="border-b border-slate-200 bg-white/80 backdrop-blur">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <Link to="/" aria-label="Zeta Connect home">
+          <Link to="/" aria-label="Oye Grahak home">
             <Logo />
           </Link>
           <nav className="flex items-center gap-1 text-sm">
@@ -55,7 +55,7 @@ export function PublicPage({ slug }: { slug: SitePageSlug }) {
           </div>
         ) : (
           <article className="rounded-2xl bg-white px-6 py-8 shadow-[0_1px_3px_rgba(15,23,42,0.06)] ring-1 ring-slate-200 sm:px-12 sm:py-12">
-            <p className="text-xs font-medium text-brand-700">Zeta Connect</p>
+            <p className="text-xs font-medium text-brand-700">Oye Grahak</p>
             <h1 className="mt-2 text-3xl font-semibold text-ink sm:text-4xl">{page.title}</h1>
             <p className="mt-2 text-sm text-slate-500">Last updated {formatDate(page.updatedAt)}</p>
             {page.contact && <ContactCards contact={page.contact} />}
@@ -68,7 +68,7 @@ export function PublicPage({ slug }: { slug: SitePageSlug }) {
 
       <footer className="border-t border-slate-200 py-6">
         <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 text-sm text-slate-500 sm:px-6">
-          <span>© {new Date().getFullYear()} Zeta Connect</span>
+          <span>© {new Date().getFullYear()} Oye Grahak</span>
           <LegalLinks />
         </div>
       </footer>

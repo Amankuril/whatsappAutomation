@@ -53,7 +53,7 @@ const keyLimiter = rateLimit({
 });
 
 publicApiRouter.use(requireApiKey, keyLimiter, (_req, res, next) => {
-  res.setHeader('Zeta-Api-Version', API_VERSION);
+  res.setHeader('OyeGrahak-Api-Version', API_VERSION);
   next();
 });
 

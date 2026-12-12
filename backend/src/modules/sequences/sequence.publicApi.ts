@@ -15,7 +15,7 @@ import { stepLabels } from './sequence.routes.js';
 const data = z.record(z.string().regex(/^[a-zA-Z0-9_]{1,40}$/), z.union([z.string().max(1000), z.number(), z.boolean(), z.null()])).default({});
 const phone = z.string().trim().min(5).max(30);
 
-/** Mounted inside the public API (/api/v1, API key auth). Same key as the rest of Zeta Connect. */
+/** Mounted inside the public API (/api/v1, API key auth). Same key as the rest of Oye Grahak. */
 export const sequencePublicRouter = Router();
 
 async function liveSequence(workspaceId: unknown, id: unknown) {

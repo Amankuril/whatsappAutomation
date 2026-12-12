@@ -5,7 +5,7 @@ let mongo: MongoMemoryServer | undefined;
 
 export async function setup(project: TestProject) {
   mongo = await MongoMemoryServer.create();
-  project.provide('mongoUri', mongo.getUri('zeta_test'));
+  project.provide('mongoUri', mongo.getUri('oyegrahak_test'));
 }
 
 export async function teardown() {

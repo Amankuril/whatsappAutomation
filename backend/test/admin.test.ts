@@ -150,9 +150,9 @@ describe('privacy, terms and support pages', () => {
     expect(privacy.body.page).toMatchObject({ slug: 'privacy', title: 'Privacy Policy', contact: null });
     await api().get('/api/pages/nope').expect(404);
 
-    await api().put('/api/admin/pages/support').set(asAdmin).send({ content: '## Help', contact: { email: 'help@zeta.test', phone: '' } }).expect(200);
+    await api().put('/api/admin/pages/support').set(asAdmin).send({ content: '## Help', contact: { email: 'help@oyegrahak.test', phone: '' } }).expect(200);
     const support = await api().get('/api/pages/support').expect(200);
-    expect(support.body.page).toMatchObject({ content: '## Help', contact: { email: 'help@zeta.test', phone: null } });
+    expect(support.body.page).toMatchObject({ content: '## Help', contact: { email: 'help@oyegrahak.test', phone: null } });
 
     await api().put('/api/admin/pages/terms').set(asAdmin).send({ published: false }).expect(200);
     await api().get('/api/pages/terms').expect(404);

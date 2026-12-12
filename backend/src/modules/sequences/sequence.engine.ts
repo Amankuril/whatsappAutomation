@@ -496,7 +496,7 @@ async function runAction(ctx: RunCtx, step: ActionStep) {
           sent_at: new Date().toISOString(),
         });
         const headers: Record<string, string> = { 'Content-Type': 'application/json' };
-        if (step.secret) headers['X-Zeta-Signature'] = `sha256=${createHmac('sha256', step.secret).update(body).digest('hex')}`;
+        if (step.secret) headers['X-OyeGrahak-Signature'] = `sha256=${createHmac('sha256', step.secret).update(body).digest('hex')}`;
         const res = await safeRequest(step.url, { method: 'POST', headers, body, timeoutMs: 10_000, maxBytes: 2_000 });
         return ok(res.status < 300 ? 'done' : 'failed', `HTTP ${res.status}`);
       }

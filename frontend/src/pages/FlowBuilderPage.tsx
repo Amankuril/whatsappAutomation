@@ -264,7 +264,7 @@ function Builder({ flow }: { flow: FlowDetail }) {
 
   const onDrop = (e: DragEvent) => {
     e.preventDefault();
-    const type = e.dataTransfer.getData('application/zeta-node') as FlowNodeType;
+    const type = e.dataTransfer.getData('application/oyegrahak-node') as FlowNodeType;
     if (type && editable) addNode(type, rf.screenToFlowPosition({ x: e.clientX, y: e.clientY }));
   };
 
@@ -393,7 +393,7 @@ function Builder({ flow }: { flow: FlowDetail }) {
                             <button
                               key={t}
                               draggable
-                              onDragStart={(e) => e.dataTransfer.setData('application/zeta-node', t)}
+                              onDragStart={(e) => e.dataTransfer.setData('application/oyegrahak-node', t)}
                               onClick={() => addNode(t)}
                               className="flex w-full items-center gap-2 rounded-lg border border-slate-200 px-2.5 py-2 text-left text-sm hover:border-brand-500 hover:bg-brand-50/40"
                               title={m.description}

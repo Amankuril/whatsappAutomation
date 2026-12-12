@@ -22,7 +22,7 @@ export type RealtimeEvent =
 
 type Handler = (workspaceId: string, event: RealtimeEvent) => void;
 
-const CHANNEL = 'zeta:realtime';
+const CHANNEL = 'oyegrahak:realtime';
 const local = new EventEmitter<{ event: [string, RealtimeEvent] }>();
 let pub: Redis | undefined;
 let sub: Redis | undefined;

@@ -2,7 +2,7 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "zeta-dev",
+      "name": "oyegrahak-dev",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",
@@ -11,7 +11,7 @@
       "port": 5173
     },
     {
-      "name": "zeta-frontend-preview",
+      "name": "oyegrahak-frontend-preview",
       "runtimeExecutable": "bash",
       "runtimeArgs": [
         "-c",

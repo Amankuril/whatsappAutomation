@@ -1,4 +1,4 @@
-# Zeta Connect
+# Oye Grahak
 
 Multi-tenant WhatsApp automation SaaS (MERN): businesses get private workspaces to run a shared inbox, contacts/CRM, broadcasts, flow automations and an AI agent on their own WhatsApp Business number.
 
@@ -70,7 +70,7 @@ scripts/    dev.mjs: starts both apps together
 
 - Developers page: scoped workspace API keys (`zc_live_…`, SHA-256 hashed, shown once, optional expiry, last-used tracking, 24h-overlap rolling, revoke)
 - Public REST API at `/api/v1` (contract version `2026-10-01`): contacts (upsert by phone, tags by name, custom-field merge), messages (templates by name, status), templates, conversations, campaigns + reports, flows, forms + submissions, webhooks; cursor pagination, `Idempotency-Key` replay, per-key rate limit, `{ error: { code, message, request_id } }`
-- Outgoing webhooks: 10 event types (messages, contacts, opt-outs, assignment, resolve, forms, campaigns, flows, AI handoff), HMAC-SHA256 `Zeta-Signature` with timestamp, secret rotation with 24h dual signing, durable BullMQ retries (8 attempts over ~11h) then dead-letter, auto-disable after repeated failures, pause/resume, test pings, manual resend, 30-day delivery log with personal data masked
+- Outgoing webhooks: 10 event types (messages, contacts, opt-outs, assignment, resolve, forms, campaigns, flows, AI handoff), HMAC-SHA256 `OyeGrahak-Signature` with timestamp, secret rotation with 24h dual signing, durable BullMQ retries (8 attempts over ~11h) then dead-letter, auto-disable after repeated failures, pause/resume, test pings, manual resend, 30-day delivery log with personal data masked
 - Flow builder: "Started by API" trigger (`POST /v1/flows/:id/runs` with variables) and an "HTTP request" step (placeholders, JSON-escaped bodies, response → `{{vars.*}}`, success/failed branches)
 - SSRF guard on every customer URL (https only, public IPs, no redirects, timeouts, size caps); `ALLOW_PRIVATE_OUTBOUND_URLS=true` allows localhost in development only
 

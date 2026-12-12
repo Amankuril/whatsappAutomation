@@ -806,7 +806,7 @@ async function callHttp(cfg: NodeConfig<'http_request'>, ctx: RunContext): Promi
   const url = render(cfg.url, ctx, encodeURIComponent);
   const isJson = /^\s*[[{]/.test(cfg.body);
   const body = cfg.body.trim() ? render(cfg.body, ctx, isJson ? jsonEscape : (v) => v) : undefined;
-  const headers: Record<string, string> = { 'Zeta-Execution-Id': ctx.exec.id as string };
+  const headers: Record<string, string> = { 'OyeGrahak-Execution-Id': ctx.exec.id as string };
   if (body) headers['Content-Type'] = isJson ? 'application/json' : 'text/plain; charset=utf-8';
   for (const h of cfg.headers) headers[h.key] = render(h.value, ctx);
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # Production deploy (see DEPLOYMENT.md §9). Copy to ~/deploy.sh on the server:
-#   cp ~/SaasCRM/scripts/deploy.sh ~/deploy.sh && chmod +x ~/deploy.sh
+#   cp ~/whatsappAutomation/scripts/deploy.sh ~/deploy.sh && chmod +x ~/deploy.sh
 #
 # Fast by design:
 #   - builds only transpile (esbuild / vite); type-check with `npm run typecheck` before pushing
@@ -10,10 +10,10 @@
 set -euo pipefail
 export NODE_OPTIONS=--max-old-space-size=1536
 
-APP_DIR=~/SaasCRM
-WEB_ROOT=/var/www/zeta-app
+APP_DIR=~/whatsappAutomation
+WEB_ROOT=/var/www/whatsappAutomation
 # Last commit that deployed successfully: a failed deploy is retried in full next time.
-DEPLOYED_FILE=~/.zeta-deployed-commit
+DEPLOYED_FILE=~/.whatsappAutomation-deployed-commit
 started=$(date +%s)
 
 echo "Deploy started..."
@@ -53,7 +53,7 @@ if changed backend; then
   cd "$APP_DIR/backend"
   install_deps
   npm run build
-  pm2 restart zeta-api zeta-worker --update-env
+  pm2 restart whatsappAutomation-api whatsappAutomation-worker --update-env
 else
   echo "== Backend unchanged, skipped"
 fi

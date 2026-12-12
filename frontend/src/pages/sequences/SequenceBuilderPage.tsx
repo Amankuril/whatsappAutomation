@@ -1267,7 +1267,7 @@ function ActionEditor({ step, onChange, refs, readOnly, selfId }: { step: Action
         <div className="flex w-full flex-wrap gap-2">
           <Input aria-label="Webhook URL" type="url" className="min-w-0 flex-1" disabled={readOnly} placeholder="https://your-server.com/hook" value={step.url} onChange={(e) => onChange({ ...step, url: e.target.value.trim() })} />
           <Input aria-label="Signing secret" className="w-44" disabled={readOnly} placeholder="Secret (optional)" value={step.secret ?? ''} onChange={(e) => onChange({ ...step, secret: e.target.value || null })} />
-          <p className="w-full text-xs text-slate-500">POSTs JSON (contact, sequence, joined-with data). With a secret, it is signed in the X-Zeta-Signature header (HMAC SHA-256).</p>
+          <p className="w-full text-xs text-slate-500">POSTs JSON (contact, sequence, joined-with data). With a secret, it is signed in the X-OyeGrahak-Signature header (HMAC SHA-256).</p>
         </div>
       )}
     </div>
