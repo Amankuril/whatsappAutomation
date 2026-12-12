@@ -71,13 +71,13 @@ export function AdsHomePage() {
   if (!c || (c.status === 'pending' && !picking && !c.adAccountId)) {
     return (
       <>
-        <PageHeader title="Facebook Ads" description="Manage campaigns, ad sets, creatives and audiences from Oye Grahak, and follow up Lead Ads on WhatsApp." />
+        <PageHeader title="Facebook Ads" description="Manage campaigns, ad sets, creatives and audiences from OyeGrahak, and follow up Lead Ads on WhatsApp." />
         <Card className="mx-auto max-w-xl p-8 text-center">
           <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-xl bg-[#1877f2]/10 text-[#1877f2]">
             <Megaphone className="size-6" strokeWidth={1.5} />
           </span>
           <h2 className="text-lg font-medium text-ink">{c?.status === 'pending' ? 'Choose your ad account' : 'Connect your Meta ad account'}</h2>
-          <p className="mt-2 text-sm text-slate-600">Log in with Facebook and pick the ad account to manage. Oye Grahak only uses the permissions you approve, and you can disconnect at any time.</p>
+          <p className="mt-2 text-sm text-slate-600">Log in with Facebook and pick the ad account to manage. OyeGrahak only uses the permissions you approve, and you can disconnect at any time.</p>
           {manage ? (
             <Button className="mt-5" onClick={() => (c?.status === 'pending' ? setPicking(true) : connect.mutate())} loading={connect.isPending}>
               {c?.status === 'pending' ? 'Choose ad account' : 'Connect Facebook'}
@@ -197,7 +197,7 @@ export function AdsHomePage() {
       {showLogs && <LogsDialog onClose={() => setShowLogs(false)} />}
       {confirmDisconnect && (
         <ConfirmDialog title="Disconnect Facebook?" confirmLabel="Disconnect" loading={action.isPending} onConfirm={() => action.mutate('disconnect')} onClose={() => setConfirmDisconnect(false)}>
-          Oye Grahak stops reading and changing this ad account. Your ads keep running on Facebook, and synced data stays here until you reconnect.
+          OyeGrahak stops reading and changing this ad account. Your ads keep running on Facebook, and synced data stays here until you reconnect.
         </ConfirmDialog>
       )}
     </>
@@ -241,7 +241,7 @@ function AccountPicker({ current, onClose }: { current?: FbConnectionInfo; onClo
     <Dialog
       icon={<Building2 className="size-5" strokeWidth={1.5} />}
       title="Choose an ad account"
-      subtitle="Oye Grahak manages one ad account per workspace."
+      subtitle="OyeGrahak manages one ad account per workspace."
       onClose={onClose}
       footer={
         <>
@@ -294,7 +294,7 @@ function LogsDialog({ onClose }: { onClose: () => void }) {
     queryFn: () => api.get<{ logs: { id: string; endpoint: string; method: string; httpStatus: number | null; error: string | null; durationMs: number | null; at: string }[] }>(`/workspaces/${workspace.id}/facebook-ads/logs`),
   });
   return (
-    <Dialog icon={<ScrollText className="size-5" strokeWidth={1.5} />} title="Facebook API logs" subtitle="The last 500 calls Oye Grahak made to Meta for this workspace." width="max-w-3xl" onClose={onClose}>
+    <Dialog icon={<ScrollText className="size-5" strokeWidth={1.5} />} title="Facebook API logs" subtitle="The last 500 calls OyeGrahak made to Meta for this workspace." width="max-w-3xl" onClose={onClose}>
       {logs.isPending ? (
         <Spinner />
       ) : logs.error ? (

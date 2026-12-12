@@ -162,7 +162,7 @@ export async function sendTestEvent(endpoint: WebhookEndpointDoc): Promise<Webho
     api_version: API_VERSION,
     workspace_id: endpoint.workspaceId.toString(),
     occurred_at: new Date().toISOString(),
-    data: { message: 'This is a test event from Oye Grahak.' },
+    data: { message: 'This is a test event from OyeGrahak.' },
   };
   const delivery = await WebhookDelivery.create({ workspaceId: endpoint.workspaceId, endpointId: endpoint._id, eventId: payload.event_id, eventType: 'webhook.test', payload });
   const full = (await loadEndpoint(delivery))!;

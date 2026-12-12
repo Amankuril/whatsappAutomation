@@ -12,7 +12,7 @@ import { adminLog } from './admin.service.js';
 const DEFAULTS: Record<SitePageSlug, { title: string; content: string }> = {
   privacy: {
     title: 'Privacy Policy',
-    content: `This policy explains what information Oye Grahak collects when businesses use our WhatsApp platform, and how we use and protect it.
+    content: `This policy explains what information OyeGrahak collects when businesses use our WhatsApp platform, and how we use and protect it.
 
 ## Information we collect
 
@@ -43,7 +43,7 @@ Questions about this policy? See our [Support](/support) page.`,
   },
   terms: {
     title: 'Terms of Service',
-    content: `These terms apply to every business that uses Oye Grahak. By creating an account you agree to them.
+    content: `These terms apply to every business that uses OyeGrahak. By creating an account you agree to them.
 
 ## Your account
 
@@ -66,7 +66,7 @@ We may suspend workspaces that break these rules or put the platform at risk.
 
 ## Availability
 
-We work hard to keep Oye Grahak running, but the service is provided "as is" and may occasionally be unavailable for maintenance or reasons outside our control (including Meta outages).
+We work hard to keep OyeGrahak running, but the service is provided "as is" and may occasionally be unavailable for maintenance or reasons outside our control (including Meta outages).
 
 ## Changes
 

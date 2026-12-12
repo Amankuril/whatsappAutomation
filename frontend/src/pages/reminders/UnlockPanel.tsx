@@ -36,7 +36,7 @@ export function UnlockPanel({ access }: { access: ReminderAccess }) {
         order_id: order.orderId,
         amount: order.amount,
         currency: order.currency,
-        name: 'Oye Grahak',
+        name: 'OyeGrahak',
         description: `Date reminders, ${offer.title.toLowerCase()}`,
         prefill: { email: user?.email, name: user?.name },
         theme: { color: '#0a7d55' },

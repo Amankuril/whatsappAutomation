@@ -50,16 +50,16 @@ const escapeHtml = (s: string) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', 
 
 /** The login code email: plain text plus a simple, client-safe HTML version. */
 export function loginCodeEmail(to: string, name: string, code: string, minutes: number, device: string): MailMessage {
-  const text = `Hi ${name},\n\nYour Oye Grahak login code is ${code}.\nIt expires in ${minutes} minutes.\n\nRequested from: ${device}\n\nIf this wasn't you, change your password; someone knows it.`;
+  const text = `Hi ${name},\n\nYour OyeGrahak login code is ${code}.\nIt expires in ${minutes} minutes.\n\nRequested from: ${device}\n\nIf this wasn't you, change your password; someone knows it.`;
   const html = `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="padding:32px 12px"><tr><td align="center">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:440px;background:#ffffff;border-radius:16px;padding:32px">
-<tr><td style="font-size:18px;font-weight:bold;color:#059669">Oye Grahak</td></tr>
+<tr><td style="font-size:20px;font-weight:bold;color:#141e24;letter-spacing:-0.3px">Oye<span style="color:#079b27">Grahak</span></td></tr>
 <tr><td style="padding-top:20px;font-size:15px">Hi ${escapeHtml(name)},</td></tr>
 <tr><td style="padding-top:8px;font-size:15px;color:#475569">Use this code to finish logging in:</td></tr>
 <tr><td align="center" style="padding:24px 0"><div style="display:inline-block;font-size:32px;letter-spacing:10px;font-weight:bold;background:#ecfdf5;color:#065f46;border-radius:12px;padding:14px 22px">${code}</div></td></tr>
 <tr><td style="font-size:13px;color:#64748b">It expires in ${minutes} minutes. Requested from ${escapeHtml(device)}.</td></tr>
 <tr><td style="padding-top:16px;font-size:13px;color:#64748b">If this wasn't you, change your password; someone knows it.</td></tr>
 </table></td></tr></table></body></html>`;
-  return { to, subject: `${code} is your Oye Grahak login code`, text, html };
+  return { to, subject: `${code} is your OyeGrahak login code`, text, html };
 }

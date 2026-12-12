@@ -77,7 +77,7 @@ invitationRouter.post('/', async (req, res) => {
 
   await mailer.send({
     to: email,
-    subject: `${req.user!.name} invited you to ${workspace.name} on Oye Grahak`,
+    subject: `${req.user!.name} invited you to ${workspace.name} on OyeGrahak`,
     text: `You have been invited to join ${workspace.name} as ${role}.\n\nAccept the invitation: ${acceptUrl(token)}\n\nThis link expires in ${INVITE_TTL_DAYS} days.`,
   });
   await audit(req, {

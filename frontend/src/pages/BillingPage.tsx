@@ -72,7 +72,7 @@ export function BillingPage() {
     const rzp = new window.Razorpay!({
       key,
       subscription_id: subscriptionId,
-      name: 'Oye Grahak',
+      name: 'OyeGrahak',
       description: `${planName} plan`,
       prefill: { email: user?.email, name: user?.name },
       theme: { color: '#0a7d55' },
@@ -105,7 +105,7 @@ export function BillingPage() {
 
   return (
     <>
-      <PageHeader title="Billing & usage" description="Your Oye Grahak plan. WhatsApp conversation charges are billed by Meta directly to your WhatsApp Business account." />
+      <PageHeader title="Billing & usage" description="Your OyeGrahak plan. WhatsApp conversation charges are billed by Meta directly to your WhatsApp Business account." />
       {provider === 'sandbox' && (
         <div className="mb-4">
           <Alert tone="info">

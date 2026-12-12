@@ -157,7 +157,7 @@ export async function sendTestLead(workspaceId: Types.ObjectId, formId: string):
   const form = await FbLeadForm.findOne({ workspaceId, formId });
   if (!form?.pageId) throw notFound('Form not found.');
   const page = await FbPage.findOne({ workspaceId, pageId: form.pageId });
-  if (!page?.leadgenSubscribed) throw conflict('FB_PAGE_NOT_SUBSCRIBED', 'Subscribe the Page first, so its leads reach Oye Grahak.');
+  if (!page?.leadgenSubscribed) throw conflict('FB_PAGE_NOT_SUBSCRIBED', 'Subscribe the Page first, so its leads reach OyeGrahak.');
   if (env.ADS_PROVIDER === 'sandbox') {
     const id = sandboxCreateLead(formId, form.pageId);
     await storeLead(workspaceId, { leadgenId: id, pageId: form.pageId, formId, adId: null, createdTime: Math.floor(Date.now() / 1000), isTest: true });

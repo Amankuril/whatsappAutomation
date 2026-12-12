@@ -115,7 +115,7 @@ function CheckDialog({ onClose }: { onClose: () => void }) {
     retry: false,
   });
   return (
-    <Dialog icon={<Stethoscope className="size-4" strokeWidth={1.5} />} title="Template status setup" subtitle="How approvals reach Oye Grahak" onClose={onClose} footer={<Button onClick={onClose}>Close</Button>}>
+    <Dialog icon={<Stethoscope className="size-4" strokeWidth={1.5} />} title="Template status setup" subtitle="How approvals reach OyeGrahak" onClose={onClose} footer={<Button onClick={onClose}>Close</Button>}>
       {check.isPending ? (
         <Spinner label="Asking Meta" />
       ) : check.error ? (

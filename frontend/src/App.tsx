@@ -78,7 +78,7 @@ const FlowBuilderPage = lazy(() => import('./pages/FlowBuilderPage').then((m) =>
 
 export function App() {
   const { status } = useAuth();
-  if (status === 'loading') return <Spinner label="Loading Oye Grahak…" />;
+  if (status === 'loading') return <Spinner label="Loading OyeGrahak…" />;
 
   return (
     <>

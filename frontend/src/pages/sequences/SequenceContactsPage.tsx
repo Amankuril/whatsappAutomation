@@ -413,7 +413,7 @@ function ApiDialog({ seq, onClose }: { seq: SequenceDetail; onClose: () => void 
     { title: 'Where is a contact?', code: `curl ${origin}/api/v1/sequences/${seq.id}/contacts/+919876543210 \\\n  -H "X-API-Key: ${key}"` },
   ];
   return (
-    <Dialog icon={<Code2 className="size-5" strokeWidth={1.5} />} title="Use this sequence from your systems" subtitle="Same API keys as the rest of Oye Grahak (scope: sequences:run)." width="max-w-2xl" onClose={onClose}>
+    <Dialog icon={<Code2 className="size-5" strokeWidth={1.5} />} title="Use this sequence from your systems" subtitle="Same API keys as the rest of OyeGrahak (scope: sequences:run)." width="max-w-2xl" onClose={onClose}>
       <div className="space-y-4">
         {seq.trigger.type !== 'manual' && <Alert tone="info">This sequence also adds people by its own trigger. API enrolls work for any live sequence.</Alert>}
         {commands.map((c) => (

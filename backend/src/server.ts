@@ -11,7 +11,7 @@ async function main() {
   await connectDatabase(env.MONGODB_URI);
   if (env.RUN_WORKERS) startWorkers();
   const server = createApp().listen(env.PORT, () => {
-    logger.info(`Oye Grahak API listening on http://localhost:${env.PORT}`);
+    logger.info(`OyeGrahak API listening on http://localhost:${env.PORT}`);
   });
   attachRealtime(server);
 

@@ -80,7 +80,7 @@ const envSchema = z.object({
     .transform((v) => v === 'true'),
   SMTP_USER: optionalString,
   SMTP_PASS: optionalString,
-  MAIL_FROM: z.string().default('Oye Grahak <no-reply@example.com>'),
+  MAIL_FROM: z.string().default('OyeGrahak <no-reply@example.com>'),
   // Comma-separated business-login emails that skip the emailed code (password only).
   OTP_BYPASS_EMAILS: z
     .string()
@@ -95,7 +95,8 @@ const envSchema = z.object({
   SHEETS_POLL_SECONDS: z.coerce.number().int().min(15).max(3600).default(60),
 });
 
-const parsed = envSchema.safeParse(process.env);
+// `KEY=` with no value means "not set", so the schema default applies instead of failing validation.
+const parsed = envSchema.safeParse(Object.fromEntries(Object.entries(process.env).filter(([, v]) => v !== '')));
 
 if (!parsed.success) {
   const issues = parsed.error.issues.map((i) => `  - ${i.path.join('.')}: ${i.message}`).join('\n');

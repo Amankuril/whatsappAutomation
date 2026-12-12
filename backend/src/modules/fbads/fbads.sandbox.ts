@@ -4,7 +4,7 @@ import type { GraphRequest, GraphResponse, Transport } from './fbads.graph.js';
 /**
  * In-memory stand-in for the Marketing API (ADS_PROVIDER=sandbox): two ad
  * accounts with sample campaigns, ad sets, ads (one rejected), creatives, an
- * audience and a pixel. Only the endpoints Oye Grahak calls are emulated.
+ * audience and a pixel. Only the endpoints OyeGrahak calls are emulated.
  */
 
 type Obj = Record<string, unknown> & { id: string };

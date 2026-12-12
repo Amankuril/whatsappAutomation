@@ -63,7 +63,7 @@ function PasswordStep({ email, setEmail, onChallenge }: { email: string; setEmai
       subtitle="Log in to manage your WhatsApp conversations."
       footer={
         <>
-          New to Oye Grahak?{' '}
+          New to OyeGrahak?{' '}
           <Link to={`/signup?${params.toString()}`} className="font-semibold text-brand-700 hover:underline">
             Create a free account
           </Link>

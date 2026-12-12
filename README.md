@@ -1,4 +1,4 @@
-# Oye Grahak
+# OyeGrahak
 
 Multi-tenant WhatsApp automation SaaS (MERN): businesses get private workspaces to run a shared inbox, contacts/CRM, broadcasts, flow automations and an AI agent on their own WhatsApp Business number.
 

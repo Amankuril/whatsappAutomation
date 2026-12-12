@@ -27,7 +27,7 @@ export function DeveloperPage() {
     <>
       <PageHeader
         title="Developers"
-        description="Connect Oye Grahak to your CRM, store or automation tools (Zapier, Make, Pabbly) with the REST API and webhooks."
+        description="Connect OyeGrahak to your CRM, store or automation tools (Zapier, Make, Pabbly) with the REST API and webhooks."
       />
       <div className="no-scrollbar mb-4 flex gap-1 overflow-x-auto overflow-y-hidden border-b border-slate-200">
         {(

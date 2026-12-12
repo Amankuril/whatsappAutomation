@@ -1,4 +1,4 @@
-# Deploying Oye Grahak on app.your-domain.com
+# Deploying OyeGrahak on app.your-domain.com
 
 ```
 User → https://app.your-domain.com → Nginx (SSL + gzip)
@@ -115,7 +115,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=
 SMTP_PASS=<gmail app password>
-MAIL_FROM="Oye Grahak <no-reply@your-domain.com>"
+MAIL_FROM="OyeGrahak <no-reply@your-domain.com>"
 # Business logins that skip the emailed code (password only), comma-separated
 OTP_BYPASS_EMAILS=
 

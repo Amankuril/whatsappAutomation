@@ -62,8 +62,8 @@ export function SingleTabGuard() {
       title={state === 'taken' ? 'Opened in another tab' : 'Already open in another tab'}
       body={
         state === 'taken'
-          ? 'Oye Grahak is now being used in another tab. Only one tab can be used at a time.'
-          : 'Oye Grahak is already open in another tab of this browser. Only one tab can be used at a time, so the other tab will be paused.'
+          ? 'OyeGrahak is now being used in another tab. Only one tab can be used at a time.'
+          : 'OyeGrahak is already open in another tab of this browser. Only one tab can be used at a time, so the other tab will be paused.'
       }
       action={
         <Button className="w-full rounded-xl py-2.5" onClick={useHere}>
